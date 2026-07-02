@@ -1,0 +1,62 @@
+<div th:fragment="header" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+    <meta charset="UTF-8">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/">👶 Дитячий магазин</a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/" th:text="#{header.home}">Головна</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/shop" th:text="#{header.shop}">Магазин</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/about" th:text="#{header.about}">Про нас</a>
+                    </li>
+                </ul>
+
+                <div class="d-flex align-items-center gap-3">
+
+                    <div class="d-flex align-items-center gap-1 text-white">
+                        <a href="?lang=uk" class="text-white text-decoration-none fw-bold">UA</a>
+                        <span>|</span>
+                        <a href="?lang=en" class="text-white text-decoration-none fw-bold">EN</a>
+                    </div>
+
+                    <div sec:authorize="isAnonymous()" class="d-flex gap-2">
+                        <a href="/login" class="btn btn-outline-light fw-bold" th:text="#{header.login}">Вхід</a>
+                        <a href="/register" class="btn btn-warning fw-bold text-dark" th:text="#{header.register}">Реєстрація</a>
+                    </div>
+
+                    <div sec:authorize="isAuthenticated()" class="d-flex align-items-center gap-3">
+                        <span class="text-light fw-bold">
+                            👋 Привіт, <span sec:authentication="name">User</span>!
+                        </span>
+                        <a href="/orders" class="btn btn-sm btn-outline-warning text-dark fw-bold">📦 Мої замовлення</a>
+                        <form th:action="@{/logout}" method="post" class="m-0">
+                            <button type="submit" class="btn btn-sm btn-outline-light" th:text="#{header.logout}">
+                                Вихід
+                            </button>
+                        </form>
+                    </div>
+
+                    <a class="btn btn-light text-primary fw-bold px-3 shadow-sm position-relative" href="/cart">
+                        🛒 <span th:text="#{header.cart}">Кошик</span>
+                        <span th:if="${cartItemCount > 0}"
+                              class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+                              th:text="${cartItemCount}">
+                            0
+                        </span>
+                    </a>
+
+                </div>
+            </div>
+        </div>
+    </nav>
+</div>

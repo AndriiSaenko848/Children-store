@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${product.name}">Деталі товару</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+<header th:insert="~{bloks/header :: header}"></header>
+
+<main class="container mt-5 flex-grow-1">
+    <div class="card shadow-sm col-md-8 mx-auto mt-4 border-0">
+        <div class="card-body p-5">
+            <h2 class="card-title text-primary mb-3" th:text="${product.name}">Назва товару</h2>
+            <p class="fs-5 text-muted mb-4" th:text="${product.description}">Опис</p>
+
+            <ul class="list-group list-group-flush mb-4">
+                <li class="list-group-item"><strong>Вага:</strong> <span th:text="${product.weight}"></span></li>
+                <li class="list-group-item"><strong>Вік:</strong> <span th:text="${product.age}"></span></li>
+                <li class="list-group-item"><strong>Кількість в упаковці:</strong> <span th:text="${product.quantity}"></span></li>
+                <li class="list-group-item"><strong>Гіпоалергенність:</strong> <span th:text="${product.hypoallergenic}"></span></li>
+                <li class="list-group-item"><strong>Категорія:</strong> <span th:text="${product.category.name}"></span></li>
+            </ul>
+
+            <div sec:authorize="isAuthenticated()" class="mt-3">
+
+                <form th:action="@{/product/{id}/favorite(id=${product.id})}" method="post" class="d-inline me-2">
+                    <button type="submit" class="btn" th:classappend="${product.favorite} ? 'btn-secondary' : 'btn-outline-warning'">
+                        <span th:text="${product.favorite} ? '❌ Прибрати з Хітів' : '⭐ Зробити Хітом'"></span>
+                    </button>
+                </form>
+
+                <a th:href="@{/product/{id}/edit(id=${product.id})}" class="btn btn-warning">Редагувати</a>
+
+                <form th:action="@{/product/{id}/remove(id=${product.id})}" method="post" class="d-inline">
+                    <button type="submit" class="btn btn-danger">Видалити</button>
+                </form>
+            </div>
+
+            <div class="mt-4">
+                <a href="/shop" class="text-decoration-none">← Повернутися до магазину</a>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:insert="~{bloks/footer :: footer}"></footer>
+
+</body>
+</html>

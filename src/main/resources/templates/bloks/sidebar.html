@@ -1,0 +1,13 @@
+<div th:fragment="sidebar">
+    <div class="list-group shadow-sm">
+        <a href="/shop" class="list-group-item list-group-item-action fw-bold bg-light">
+            Усі категорії
+        </a>
+        <a th:each="cat : ${categories}"
+           th:href="@{/category/{id}/products(id=${cat.id})}"
+           class="list-group-item list-group-item-action"
+           th:text="${cat.name}">
+            Назва категорії
+        </a>
+    </div>
+</div>
